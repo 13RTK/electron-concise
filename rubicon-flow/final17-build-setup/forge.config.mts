@@ -6,10 +6,19 @@ import { MakerRpm } from '@electron-forge/maker-rpm';
 import { VitePlugin } from '@electron-forge/plugin-vite';
 import { FusesPlugin } from '@electron-forge/plugin-fuses';
 import { FuseV1Options, FuseVersion } from '@electron/fuses';
+import { fileURLToPath } from 'node:url';
 
 const config: ForgeConfig = {
   packagerConfig: {
     asar: true,
+
+    extraResource: fileURLToPath(new URL('./drizzle', import.meta.url)),
+
+    ignore: (file: string) => {
+      if (!file) return false;
+
+      return !file.startsWith('/.vite') && !file.startsWith('/node_modules');
+    },
   },
   rebuildConfig: {},
   makers: [

@@ -4,7 +4,9 @@ import { app } from 'electron';
 import { join } from 'node:path';
 
 export async function migrateToLatest() {
+  const basePath = app.isPackaged ? process.resourcesPath : app.getAppPath();
+
   return await migrate(db, {
-    migrationsFolder: join(app.getAppPath(), 'drizzle'),
+    migrationsFolder: join(basePath, 'drizzle'),
   });
 }

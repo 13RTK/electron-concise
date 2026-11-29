@@ -12,8 +12,7 @@
   },
   "main": ".vite/build/main.cjs",
   "scripts": {
-    "start": "electron-forge start",
-    "db:migrate": "electron-forge start -- --migrate-db",
+    "start": "concurrently \"drizzle-kit generate && electron-forge start\"",
     "package": "electron-forge package",
     "make": "electron-forge make",
     "release": "electron-forge release",
@@ -35,6 +34,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.2.1",
+    "concurrently": "^10.0.7",
     "drizzle-kit": "1.0.0-rc.6",
     "electron": "45.2.3",
     "oxfmt": "^0.41.0",
